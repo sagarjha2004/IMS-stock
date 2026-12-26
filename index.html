@@ -1,0 +1,165 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMS Stock</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0b4fd6">
+<style>
+:root{--bg:#f1f0fb;--card:#fff;--ink:#1d1a3a;--mute:#6a6788;--line:#e2e0f3;--a:#4f3fd8;--b:#9b3fc8;--ok:#14915a;--low:#d97a00;--neg:#d92d4a}
+[data-t=hara]{--bg:#ecf7f3;--ink:#0f2e27;--mute:#547169;--line:#d3eae2;--a:#08705f;--b:#1596a8}
+[data-t=sunset]{--bg:#fff2ee;--ink:#3a1a24;--mute:#85606a;--line:#f6dcd5;--a:#c2255c;--b:#e8590c}
+[data-t=raat]{color-scheme:dark;--bg:#0f1224;--card:#1b1f38;--ink:#eef0ff;--mute:#a2a6c8;--line:#2d3254;--a:#3b3fae;--b:#7b2f9e;--ok:#4ade94;--low:#ffb547;--neg:#ff6b81}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Poppins,system-ui,sans-serif}
+header{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;padding:18px 16px 64px;border-radius:0 0 28px 28px}
+header>div{max-width:616px;margin:auto}h1{font-size:24px;margin:0}header small{opacity:.9}
+#themes{display:flex;gap:10px;margin-top:10px}#themes button{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid #fff}
+main{max-width:640px;margin:-48px auto 0;padding:0 12px 24px}
+input,button{font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+input{width:100%}button{cursor:pointer}.bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+button[aria-pressed=true],#save{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;border-color:transparent}
+#setup{background:var(--card);padding:16px;border-radius:20px}
+#sum{display:flex;gap:18px;align-items:center;background:var(--card);border-radius:22px;padding:18px;margin-bottom:12px;box-shadow:0 10px 28px #0002}
+.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ring b{width:80px;height:80px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:30px}
+.legend{flex:1}.legend div{display:flex;justify-content:space-between;color:var(--c);font-weight:600;padding:3px 0}
+.item{display:block;width:100%;text-align:left;margin:10px 0;padding:14px;border-radius:18px}
+.top{display:flex;gap:12px;align-items:center}.top>span:nth-child(2){flex:1}.item small,.mute{color:var(--mute);display:block}
+.av{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent);flex:none}
+.qty{font-size:22px;font-weight:700;text-align:right}.qty small{color:var(--c)!important;font-size:13px}
+.meter{display:block;height:8px;border-radius:8px;background:var(--line);margin-top:12px;overflow:hidden}.meter i{display:block;height:100%;background:var(--c)}
+.OK{--c:var(--ok)}.Reorder{--c:var(--low)}.Negative{--c:var(--neg)}
+dialog{width:min(600px,100%);max-height:85vh;border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:18px}dialog::backdrop{background:#0008}
+.row{background:var(--bg);border-radius:14px;padding:12px;margin:8px 0;display:flex;justify-content:space-between;gap:10px}
+#msg{color:var(--neg)}
+body{padding-bottom:90px}header{padding:22px 18px 70px}h1{letter-spacing:-.5px}
+.card,#try{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 8px 24px #0000000f}
+.card h2{font-size:16px;margin:0 0 10px}#sum{margin:0 0 12px;border:1px solid var(--line)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.kpis .card{margin:0}.kpis b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.plus{color:var(--ok);font-weight:700}.minus{color:var(--neg);font-weight:700}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom,0px));width:min(600px,94%);display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px;box-shadow:0 10px 30px #0004}
+nav button{flex:1;border:0}
+[data-t=neela]{--bg:#fff;--card:#fff;--ink:#14213d;--mute:#5d6880;--line:#e5e9f0;--a:#0b4fd6;--b:#0b4fd6}
+header{border-radius:0;padding:20px 18px 64px}
+#total{font-size:44px;font-weight:700;line-height:1.2;margin-top:6px}
+.card,#sum,#try{box-shadow:0 4px 16px #14213d14;border-radius:14px}
+.item{border:0;border-bottom:1px solid var(--line);border-radius:0;margin:0;padding:14px 4px;background:transparent}
+.av{display:none}.meter{height:5px}
+</style></head><body>
+<header><div><h1>IMS Stock</h1><small id="time"></small><div><small>Total stock</small><div id="total">0</div></div><div id="themes"></div></div></header>
+<main>
+<section id="setup" hidden><p>Paste your Google Sheet link. Sharing must be “Anyone with the link: Viewer”.</p>
+<input id="link" placeholder="https://docs.google.com/spreadsheets/d/…"><div class="bar"><button id="save">Show my stock</button></div></section>
+<p id="msg" role="alert"></p>
+<section id="dash" hidden>
+<div id="home"><div id="sum"></div><div id="kpis" class="kpis"></div><div id="order" class="card"></div><div id="vendors" class="card"></div></div>
+<div id="stock" hidden><input id="q" type="search" placeholder="Search item or SKU">
+<div class="bar" id="filters"></div><div id="list"></div></div>
+<div id="log" class="card" hidden></div>
+<nav id="nav"></nav>
+<div class="bar"><button id="refresh">Refresh</button><button id="change">Change sheet</button></div>
+</section></main>
+<dialog id="dlg"></dialog>
+<script>
+const SHEET_LINK = ''; // apni Google Sheet ka link in quotes ke beech daalo
+const $=id=>document.getElementById(id);
+const store={get(){try{return localStorage.getItem('sheet')}catch(e){return null}},set(v){try{localStorage.setItem('sheet',v)}catch(e){}}};
+let sheet=SHEET_LINK?idFrom(SHEET_LINK):store.get(),items=[],moves=[],filter='All',page='home';
+
+function csv(t){const rows=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const x=t[i];
+  if(q){if(x=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=x}
+  else if(x=='"')q=true;else if(x==','){r.push(c);c=''}
+  else if(x=='\n'){r.push(c);rows.push(r);r=[];c=''}else if(x!='\r')c+=x}
+ if(c||r.length){r.push(c);rows.push(r)}return rows}
+
+async function tab(name,need){
+ const res=await fetch(`https://docs.google.com/spreadsheets/d/${sheet}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}&t=${Date.now()}`);
+ const text=await res.text();
+ if(!res.ok||text.trim().startsWith('<'))throw Error('Cannot open the sheet. Check the link and set sharing to “Anyone with the link: Viewer”.');
+ const [head=[],...rows]=csv(text);const h=head.map(s=>s.trim().toLowerCase());
+ for(const n of need)if(!h.some(x=>x.includes(n)))throw Error(`Tab “${name}” is missing, or has no “${n}” column.`);
+ return rows.map(r=>h.map((k,i)=>[k,(r[i]||'').trim()]))}
+
+const col=(row,...keys)=>{for(const k of keys){const f=row.find(([h,v])=>h.includes(k)&&v);if(f)return f[1]}return''};
+const num=v=>Number(String(v).replace(/,/g,''))||0;
+const low=s=>s.toLowerCase();
+const when=s=>{const m=s.match(/(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);return m?new Date(m[3],m[2]-1,m[1]).getTime():Date.parse(s)||0};
+const dateOf=r=>(r.find(([h,v])=>h=='date'&&v)||[])[1]||col(r,'date','timestamp');
+
+// A form answer may be the SKU, the item name, or "SKU - Name"
+function find(row){const vals=row.filter(([h])=>h.includes('sku')||h.includes('item')).map(x=>low(x[1])).filter(Boolean);
+ return items.find(i=>i.sku&&vals.some(v=>v.split(/[\s|,:()]+/).includes(low(i.sku))))||items.find(i=>i.name&&vals.includes(low(i.name)))}
+
+async function load(){
+ $('setup').hidden=!!sheet;if(!sheet){$('dash').hidden=true;return}
+ $('msg').textContent='';$('time').textContent='Loading…';
+ try{
+  const [list,inw,out]=await Promise.all([tab('Item List',['sku','max']),tab('Inward',['vendor','quantity']),tab('Outward',['quantity','purpose'])]);
+  items=list.map(r=>({sku:col(r,'sku'),name:col(r,'item name','name'),max:num(col(r,'max')),re:num(col(r,'reorder')),tin:0,tout:0,hist:[]})).filter(i=>i.sku);
+  let skipped=0;moves=[];
+  for(const r of inw){const i=find(r),n=num(col(r,'quantity','qty'));if(!i){if(n)skipped++;continue}
+   i.tin+=n;moves.push({d:dateOf(r),name:i.name,who:col(r,'vendor'),n});i.hist.push({d:dateOf(r),v:col(r,'vendor')||'Vendor not filled',n,b:col(r,'bill','challan')})}
+  for(const r of out){const i=find(r),n=num(col(r,'quantity','qty'));if(!i){if(n)skipped++;continue}i.tout+=n;moves.push({d:dateOf(r),name:i.name,who:col(r,'purpose'),n:-n})}
+  for(const i of items){i.stock=i.tin-i.tout;i.status=i.stock<0?'Negative':i.stock<i.re?'Reorder':'OK';i.hist.sort((a,b)=>when(b.d)-when(a.d))}
+  if(skipped)$('msg').textContent=`${skipped} entries do not match any item in Item List and are not counted.`;
+  $('time').textContent='Updated '+new Date().toLocaleString('en-IN');$('dash').hidden=false;draw();
+ }catch(e){$('time').textContent='Not updated';$('msg').textContent=e.message||'Could not load. Check your internet.';
+  if(!items.length){$('setup').hidden=false}}
+}
+
+function el(tag,text,cls){const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e}
+
+function draw(){
+ const count=f=>items.filter(i=>f=='All'||i.status==f).length;
+ const n=items.length||1,p=count('OK')/n*100,r=p+count('Reorder')/n*100;
+ const ring=el('div',null,'ring');ring.style.background=`conic-gradient(var(--ok) 0 ${p}%,var(--low) 0 ${r}%,var(--neg) 0)`;ring.append(el('b',items.length));
+ const leg=el('div',null,'legend');leg.append(el('strong','Total items'));
+ for(const f of ['OK','Reorder','Negative']){const d=el('div',null,f);d.append(el('span',f),el('span',count(f)));leg.append(d)}
+ $('sum').replaceChildren(ring,leg);
+ $('filters').replaceChildren(...['All','Reorder','Negative'].map(f=>{const b=el('button',f+' ('+count(f)+')');
+  b.setAttribute('aria-pressed',f==filter);b.onclick=()=>{filter=f;draw()};return b}));
+ const q=low($('q').value);
+ const rows=items.filter(i=>(filter=='All'||i.status==filter)&&low(i.sku+' '+i.name).includes(q)).map(i=>{
+  const b=el('button',null,'item '+i.status),t=el('span',null,'top'),a=el('span',i.name),s=el('span',i.stock.toLocaleString('en-IN'),'qty');
+  a.append(el('small',`${i.sku}, max ${i.max.toLocaleString('en-IN')}`));s.append(el('small',i.status));
+  t.append(el('span',i.name.charAt(0),'av'),a,s);
+  const m=el('span',null,'meter'),fill=el('i');fill.style.width=Math.max(0,Math.min(100,i.max?i.stock/i.max*100:0))+'%';m.append(fill);
+  b.append(t,m);b.onclick=()=>open_(i);return b});
+ home();nav();$('list').replaceChildren(...(rows.length?rows:[el('p','No items to show.','mute')]))}
+
+const themes={neela:'#0b4fd6',hara:'#08705f',sunset:'#e8590c',raat:'#0f1224'};
+function theme(t){document.documentElement.dataset.t=t;try{localStorage.setItem('theme2',t)}catch(e){}}
+for(const [t,c] of Object.entries(themes)){const b=el('button');b.style.background=c;b.title=t;b.setAttribute('aria-label',t+' theme');b.onclick=()=>theme(t);$('themes').append(b)}
+let saved;try{saved=localStorage.getItem('theme2')}catch(e){}
+theme(saved||'neela');
+
+const fmt=n=>n.toLocaleString('en-IN');
+function line(a,sub,b,cls){const r=el('div',null,'line'),l=el('span',a);l.append(el('small',sub,'mute'));r.append(l,el('span',b,cls));return r}
+function home(){
+ const sumOf=k=>items.reduce((t,i)=>t+i[k],0),need=items.filter(i=>i.status!='OK');
+ $('total').textContent=fmt(sumOf('stock'));
+ $('kpis').replaceChildren(...[['Item types',items.length],['Total inward',sumOf('tin')],['Total outward',sumOf('tout')],['Items to order',need.length]].map(([t,v])=>{const c=el('div',null,'card');c.append(el('span',t,'mute'),el('b',fmt(v)));return c}));
+ $('order').replaceChildren(el('h2','Order karna hai'),...(need.length?need.map(i=>{const r=line(i.name,`Stock ${fmt(i.stock)}, reorder level ${fmt(i.re)}`,'+'+fmt(Math.max(0,i.max-i.stock)),'minus');r.onclick=()=>open_(i);return r}):[el('p','Sab items reorder level se upar hain.','mute')]));
+ const v={};for(const m of moves)if(m.n>0)v[m.who||'Vendor not filled']=(v[m.who||'Vendor not filled']||0)+m.n;
+ const top=Object.entries(v).sort((a,b)=>b[1]-a[1]),max=top.length?top[0][1]:1;
+ $('vendors').replaceChildren(el('h2','Vendor wise inward'),...top.map(([name,n])=>{const d=el('div'),m=el('span',null,'meter OK'),f=el('i');f.style.width=n/max*100+'%';f.style.background='var(--a)';m.append(f);d.append(line(name,'',fmt(n)),m);return d}));
+ $('log').replaceChildren(el('h2','Recent entries'),...[...moves].sort((a,b)=>when(b.d)-when(a.d)).slice(0,30).map(m=>line(m.name,`${m.d}, ${m.who}`,(m.n>0?'+':'')+fmt(m.n),m.n>0?'plus':'minus')))}
+function nav(){for(const id of ['home','stock','log'])$(id).hidden=id!=page;
+ $('nav').replaceChildren(...[['home','Dashboard'],['stock','Stock'],['log','Activity']].map(([id,t])=>{const b=el('button',t);b.setAttribute('aria-pressed',id==page);b.onclick=()=>{page=id;nav();scrollTo(0,0)};return b}))}
+
+function open_(i){const d=$('dlg');
+ const close=el('button','Close');close.onclick=()=>d.close();
+ d.replaceChildren(el('h2',i.name),el('p',`Stock ${i.stock}. Inward ${i.tin}, outward ${i.tout}.`),el('h3','Vendor history'));
+ for(const h of i.hist){const r=el('div',null,'row'),a=el('span',h.v),b=el('strong',h.n.toLocaleString('en-IN'));
+  a.append(el('small',h.d+(h.b?', bill '+h.b:''),'mute'));r.append(a,b);d.append(r)}
+ if(!i.hist.length)d.append(el('p','No inward entry yet.','mute'));
+ d.append(close);d.showModal()}
+
+function idFrom(s){const m=s.match(/\/d\/([\w-]{20,})/);return m?m[1]:null}
+$('save').onclick=()=>{const id=idFrom($('link').value);if(!id){$('msg').textContent='That is not a Google Sheet link. Copy it from the Share button.';return}sheet=id;store.set(id);items=[];load()};
+$('change').onclick=()=>{$('setup').hidden=false;$('link').focus();scrollTo(0,0)};
+$('refresh').onclick=load;$('q').oninput=draw;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&sheet)load()});
+if(SHEET_LINK)$('change').hidden=true;
+load();
+</script></body></html>
